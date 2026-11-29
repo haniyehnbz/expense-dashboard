@@ -1,5 +1,5 @@
-import './App.css';
-import TransactionTable from './components/TransactionTable';
+
+import TransactionTable from './components/TransactionTable/TransactionTable.jsx';
 import transactions from './data/transactions';
 function App() {
  return <TransactionTable transactions={transactions} />;
