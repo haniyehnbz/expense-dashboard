@@ -16,11 +16,17 @@ function App() {
     setTransactions((prev) => [...prev, transaction]);
   }
   const [isModalOpen, setIsModalOpen] = useState(false);
+  function deleteTransaction(id) {
+  setTransactions((prev) =>
+    prev.filter((item) => item.id !== id)
+  );
+}
   return (
     <>
       <TransactionTable
         transactions={transactions}
         onAddClick={() => setIsModalOpen(true)}
+        onDelete={deleteTransaction}
       />
 
       {isModalOpen && (
@@ -31,6 +37,8 @@ function App() {
       )}
     </>
   );
+
+  
 }
 
 export default App;
