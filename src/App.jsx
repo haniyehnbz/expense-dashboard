@@ -1,11 +1,33 @@
 import { useState } from 'react';
 import TransactionTable from './components/TransactionTable/TransactionTable.jsx';
 import initialTransactions from './data/transactions.js';
+import AddTransactionForm from './components/AddTransactionForm/AddTransactionForm.jsx';
+
 function App() {
   const [transactions, setTransactions] = useState(initialTransactions);
-  function addTransaction(newTransaction) {
-    setTransactions((prev) => [...prev, newTransaction]);
+
+  function AddTransaction(newTransaction) {
+    const transaction = {
+      ...newTransaction,
+      id: Date.now(),
+      amount: Number(newTransaction.amount),
+    };
+
+    setTransactions((prev) => [...prev, transaction]);
   }
-  return <TransactionTable transactions={transactions} />;
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  return (
+    <>
+      <TransactionTable transactions={transactions} />
+      <button onClick={() => setIsModalOpen(true)}>افزودن تراکنش</button>
+      {isModalOpen && (
+        <AddTransactionForm
+          onClose={() => setIsModalOpen(false)}
+          onAddTransaction={AddTransaction}
+        />
+      )}
+    </>
+  );
 }
+
 export default App;
