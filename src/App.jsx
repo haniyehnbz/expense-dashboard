@@ -13,14 +13,12 @@ function App() {
       amount: Number(newTransaction.amount),
     };
 
-    setTransactions((prev) => [...prev, transaction]);
+    setTransactions((prev) => [transaction,...prev ]);
   }
   const [isModalOpen, setIsModalOpen] = useState(false);
   function deleteTransaction(id) {
-  setTransactions((prev) =>
-    prev.filter((item) => item.id !== id)
-  );
-}
+    setTransactions((prev) => prev.filter((item) => item.id !== id));
+  }
   return (
     <>
       <TransactionTable
@@ -37,8 +35,6 @@ function App() {
       )}
     </>
   );
-
-  
 }
 
 export default App;
