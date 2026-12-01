@@ -18,8 +18,11 @@ function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   return (
     <>
-      <TransactionTable transactions={transactions} />
-      <button onClick={() => setIsModalOpen(true)}>افزودن تراکنش</button>
+      <TransactionTable
+        transactions={transactions}
+        onAddClick={() => setIsModalOpen(true)}
+      />
+
       {isModalOpen && (
         <AddTransactionForm
           onClose={() => setIsModalOpen(false)}

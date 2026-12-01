@@ -1,6 +1,6 @@
-
+import { CalendarDays } from 'lucide-react';
 import { useState } from 'react';
-
+import styles from './AddTransactionForm.module.css';
 
 function AddTransactionForm({ onClose, onAddTransaction }) {
   const [formData, setFormData] = useState({
@@ -36,68 +36,96 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
     onClose();
   }
 
- return (
-  <form onSubmit={handleSubmit}>
-    <h2>افزودن تراکنش</h2>
+  return (
+    <div className={styles.overlay} onClick={onClose}>
+      <div
+        className={styles.modal}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className={styles.header}>
+          <h2>افزودن تراکنش</h2>
+          <button
+            type="button"
+            className={styles.closeButton}
+            onClick={onClose}
+          >
+            ×
+          </button>
+        </div>
 
-    <button type="button" onClick={onClose}>
-      ×
-    </button>
+        <form onSubmit={handleSubmit} className={styles.form}>
+          <div className={styles.field}>
+            <label>تاریخ</label>
 
-    <label>تاریخ</label>
-    <input
-      type="date"
-      name="date"
-      value={formData.date}
-      onChange={handleChange}
-    />
+            <div className={styles.dateInputWrapper}>
+              <input
+                type="text"
+                name="date"
+                value={formData.date}
+                onChange={handleChange}
+              />
 
-    <label>مبلغ (تومان)</label>
-    <input
-      type="text"
-      name="amount"
-      value={formData.amount}
-      onChange={handleChange}
-    />
+              <CalendarDays className={styles.calendarIcon} />
+            </div>
+          </div>
 
-    <label>نوع تراکنش</label>
+          <div className={styles.field}>
+            <label>مبلغ (تومان)</label>
+            <input
+              type="text"
+              name="amount"
+              value={formData.amount}
+              onChange={handleChange}
+            />
+          </div>
 
-    <div dir="rtl">
-      <label>درآمد</label>
-      <input
-        type="radio"
-        name="type"
-        value="income"
-        checked={formData.type === 'income'}
-        onChange={handleChange}
-      />
+          <div className={styles.field}>
+            <label>نوع تراکنش</label>
 
-      <label>هزینه</label>
-      <input
-        type="radio"
-        name="type"
-        value="expense"
-        checked={formData.type === 'expense'}
-        onChange={handleChange}
-      />
+            <div className={styles.typeOptions}>
+              <label>
+                <input
+                  type="radio"
+                  name="type"
+                  value="income"
+                  checked={formData.type === 'income'}
+                  onChange={handleChange}
+                />
+                درآمد
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="type"
+                  value="expense"
+                  checked={formData.type === 'expense'}
+                  onChange={handleChange}
+                />
+                هزینه
+              </label>
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <label>شرح</label>
+            <input
+              type="text"
+              name="description"
+              value={formData.description}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className={styles.actions}>
+            <button type="button" onClick={onClose}>
+              انصراف
+            </button>
+            <button type="submit">ثبت</button>
+          </div>
+        </form>
+      </div>
     </div>
-
-    <label>شرح</label>
-    <input
-      type="text"
-      name="description"
-      value={formData.description}
-      onChange={handleChange}
-    />
-
-    <div>
-      <button type="submit">ثبت تراکنش</button>
-      <button type="button" onClick={onClose}>
-        انصراف
-      </button>
-    </div>
-  </form>
-);
+  );
 }
-
 export default AddTransactionForm;

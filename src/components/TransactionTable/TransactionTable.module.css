@@ -12,6 +12,33 @@
   font-weight: 500;
 }
 
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header button {
+  background-color: var(--primary-dblue);
+  color: var(--white-color);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 10px 30px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  width: 199px;
+  flex-direction: row-reverse;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .table th,
 .table td {
   padding: var(--table-padding);

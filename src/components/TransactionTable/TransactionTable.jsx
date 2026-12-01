@@ -1,9 +1,16 @@
 import { formatNumber, formatAmount } from './formatNumber';
 import styles from './TransactionTable.module.css';
-function TransactionTable(props) {
+import { SquarePlus } from 'lucide-react';
+function TransactionTable({ transactions, onAddClick }) {
   return (
     <div className={styles.container}>
-      <h2>تراکنش‌ها</h2>
+      <div className={styles.header}>
+        <button onClick={onAddClick}>
+          <SquarePlus size={28} strokeWidth={1.5} />
+          افزودن تراکنش
+        </button>
+        <h2>تراکنش‌ها</h2>
+      </div>
 
       <table className={styles.table} dir="rtl">
         <thead>
@@ -16,7 +23,7 @@ function TransactionTable(props) {
         </thead>
 
         <tbody>
-          {props.transactions.map((item) => (
+          {transactions.map((item) => (
             <tr key={item.id}>
               <td>{formatNumber(item.date)}</td>
 
