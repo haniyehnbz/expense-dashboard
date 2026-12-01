@@ -47,8 +47,7 @@
   gap: 16px;
 }
 
-.field input[type='text'],
-.field input[type='date'] {
+.field input[type='text'] {
   width: 100%;
   padding: 12px;
   border: 1px solid #ddd;
@@ -56,10 +55,7 @@
   box-sizing: border-box;
   font: inherit;
 }
-.field input[type='date'] {
-  background-color: white;
-  color: var(--text);
-}
+
 .typeOptions {
   display: flex;
   align-items: center;
@@ -121,11 +117,6 @@
   width: 24px;
   height: 24px;
   pointer-events: none;
-}
-
-.dateInputWrapper input::-webkit-calendar-picker-indicator {
-  opacity: 0;
-  cursor: pointer;
 }
 
 @media (max-width: 768px) {
