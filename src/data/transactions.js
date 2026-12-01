@@ -1,4 +1,3 @@
-
 const transactions = [
   {
     id: 1,

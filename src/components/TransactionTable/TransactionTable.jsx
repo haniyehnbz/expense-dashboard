@@ -1,4 +1,3 @@
-
 import { formatNumber, formatAmount } from './formatNumber';
 import styles from './TransactionTable.module.css';
 import { SquarePlus, Trash2, CircleAlert } from 'lucide-react';
@@ -17,16 +16,16 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
       <div className={styles.tableWrapper}>
         <table className={styles.table} dir="rtl">
           {transactions.length > 0 && (
-          <thead>
-            <tr>
-              <th>تاریخ</th>
-              <th>درآمد (تومان)</th>
-              <th>هزینه (تومان)</th>
-              <th>شرح</th>
-              <th></th>
-            </tr>
-          </thead>
-)}
+            <thead>
+              <tr>
+                <th>تاریخ</th>
+                <th>درآمد (تومان)</th>
+                <th>هزینه (تومان)</th>
+                <th>شرح</th>
+                <th></th>
+              </tr>
+            </thead>
+          )}
           <tbody>
             {transactions.map((item) => (
               <tr key={item.id}>
@@ -50,9 +49,7 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
                   <td></td>
                 )}
 
-                <td className={styles.description}>
-                  {item.description}
-                </td>
+                <td className={styles.description}>{item.description}</td>
 
                 <td>
                   <button
@@ -69,11 +66,7 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
 
         {transactions.length === 0 && (
           <div className={styles.emptyState}>
-            <CircleAlert
-              size={22}
-              strokeWidth={1.5}
-              color="#6B7580"
-            />
+            <CircleAlert size={22} strokeWidth={1.5} color="#6B7580" />
             <p>شما هنوز تراکنشی وارد نکرده‌اید</p>
           </div>
         )}

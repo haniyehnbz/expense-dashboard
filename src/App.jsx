@@ -13,7 +13,7 @@ function App() {
       amount: Number(newTransaction.amount),
     };
 
-    setTransactions((prev) => [transaction,...prev ]);
+    setTransactions((prev) => [transaction, ...prev]);
   }
   const [isModalOpen, setIsModalOpen] = useState(false);
   function deleteTransaction(id) {

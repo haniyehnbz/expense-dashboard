@@ -40,26 +40,26 @@ npm install
 bash
 npm run dev
 Scripts
-دستور	توضیح
-npm run dev	اجرای پروژه در حالت توسعه
-npm run build	ساخت نسخه نهایی پروژه
-npm run preview	پیش‌نمایش نسخه ساخته‌شده
-npm run lint	بررسی کد با ESLint
-npm run format	فرمت‌کردن کد با Prettier
-npm run format:check	بررسی فرمت کد بدون تغییر فایل‌ها
+دستور توضیح
+npm run dev اجرای پروژه در حالت توسعه
+npm run build ساخت نسخه نهایی پروژه
+npm run preview پیش‌نمایش نسخه ساخته‌شده
+npm run lint بررسی کد با ESLint
+npm run format فرمت‌کردن کد با Prettier
+npm run format:check بررسی فرمت کد بدون تغییر فایل‌ها
 Project Structure
 text
 src/
 ├── components/
-│   ├── AddTransactionForm/
-│   │   ├── AddTransactionForm.jsx
-│   │   └── AddTransactionForm.module.css
-│   └── TransactionTable/
-│       ├── TransactionTable.jsx
-│       ├── TransactionTable.module.css
-│       └── formatNumber.js
+│ ├── AddTransactionForm/
+│ │ ├── AddTransactionForm.jsx
+│ │ └── AddTransactionForm.module.css
+│ └── TransactionTable/
+│ ├── TransactionTable.jsx
+│ ├── TransactionTable.module.css
+│ └── formatNumber.js
 ├── data/
-│   └── transactions.js
+│ └── transactions.js
 ├── App.jsx
 ├── App.css
 ├── index.css
@@ -74,11 +74,11 @@ Data Model
 
 js
 {
-  id: 1,
-  date: '1404/06/31',
-  description: 'قسط آخر پروژه کاریار',
-  amount: 3100000,
-  type: 'income', // یا 'expense'
+id: 1,
+date: '1404/06/31',
+description: 'قسط آخر پروژه کاریار',
+amount: 3100000,
+type: 'income', // یا 'expense'
 }
 Roadmap
 [x] هفته ۱: نمایش جدول تراکنش‌ها

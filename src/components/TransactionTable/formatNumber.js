@@ -1,4 +1,3 @@
-
 const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
 
 export function formatNumber(value) {

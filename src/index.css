@@ -1,46 +1,46 @@
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
 :root {
- --text: #242d35;
- --text-h: #08060d;
- --text-t: #6b7580;
- --primary-lblue: #a0ccf8;
- --primary-dblue:#0E33F3;
- --system-green: #3ebd93;
- --system-red: #ef4e4e;
- --white-color: #ffffff;
+  --text: #242d35;
+  --text-h: #08060d;
+  --text-t: #6b7580;
+  --primary-lblue: #a0ccf8;
+  --primary-dblue: #0e33f3;
+  --system-green: #3ebd93;
+  --system-red: #ef4e4e;
+  --white-color: #ffffff;
 
- --border-radius: 16px;
- --table-padding: 16px;
+  --border-radius: 16px;
+  --table-padding: 16px;
 
- --sans: 'Vazirmatn', sans-serif;
+  --sans: 'Vazirmatn', sans-serif;
 }
 
 * {
- box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
- margin: 0;
- background-color: #dcdfe3;
- font-family: var(--sans);
+  margin: 0;
+  background-color: #dcdfe3;
+  font-family: var(--sans);
 }
 
 #root {
- width: 1126px;
- max-width: 70%;
- margin: 0 auto;
- text-align: center;
- min-height: 100svh;
+  width: 1126px;
+  max-width: 70%;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100svh;
 }
 
 h2 {
- font-family: var(--sans);
- font-weight: 500;
- color: var(--text-h);
- font-size: 24px;
- line-height: 118%;
- letter-spacing: -0.24px;
- margin: 0 0 8px;
+  font-family: var(--sans);
+  font-weight: 500;
+  color: var(--text-h);
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
 }
 
 @media (max-width: 768px) {

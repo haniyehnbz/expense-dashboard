@@ -143,26 +143,25 @@
     overflow-y: auto;
   }
 
- 
-.header {
-  justify-content: center;
-  flex-direction: column;
-  gap: 14px;
-  position: relative;
-}
+  .header {
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
 
-.header::before {
-  content: '';
-  width: 40px;
-  height: 4px;
-  background-color: #d1d5db;
-  border-radius: 10px;
-}
+  .header::before {
+    content: '';
+    width: 40px;
+    height: 4px;
+    background-color: #d1d5db;
+    border-radius: 10px;
+  }
 
-.header h2{
-     font-weight: 500;
+  .header h2 {
+    font-weight: 500;
     font-size: 16px;
-}
+  }
   .closeButton {
     display: none;
   }
@@ -179,5 +178,3 @@
     font-size: 16px;
   }
 }
-
-
