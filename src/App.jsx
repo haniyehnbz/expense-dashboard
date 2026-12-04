@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import TransactionTable from './components/TransactionTable/TransactionTable.jsx';
-import initialTransactions from './data/transactions.js';
 import AddTransactionForm from './components/AddTransactionForm/AddTransactionForm.jsx';
+import initialTransactions from './data/transactions.js';
+
 
 function App() {
   const [transactions, setTransactions] = useState(initialTransactions);
-
-  function AddTransaction(newTransaction) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  function addTransaction(newTransaction) {
     const transaction = {
       ...newTransaction,
       id: Date.now(),
@@ -15,7 +16,7 @@ function App() {
 
     setTransactions((prev) => [transaction, ...prev]);
   }
-  const [isModalOpen, setIsModalOpen] = useState(false);
+
   function deleteTransaction(id) {
     setTransactions((prev) => prev.filter((item) => item.id !== id));
   }
@@ -30,7 +31,7 @@ function App() {
       {isModalOpen && (
         <AddTransactionForm
           onClose={() => setIsModalOpen(false)}
-          onAddTransaction={AddTransaction}
+          onAddTransaction={addTransaction}
         />
       )}
     </>

@@ -1,13 +1,14 @@
+import { Plus, Trash, Empty } from '../Icons/Icons';
 import { formatNumber, formatAmount } from './formatNumber';
 import styles from './TransactionTable.module.css';
-import { SquarePlus, Trash2, CircleAlert } from 'lucide-react';
+
 
 function TransactionTable({ transactions, onAddClick, onDelete }) {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
         <button onClick={onAddClick}>
-          <SquarePlus size={28} strokeWidth={1.5} />
+         <Plus />
           افزودن تراکنش
         </button>
         <h2>تراکنش‌ها</h2>
@@ -56,7 +57,7 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
                     onClick={() => onDelete(item.id)}
                     aria-label="حذف تراکنش"
                   >
-                    <Trash2 size={18} />
+                    <Trash/>
                   </button>
                 </td>
               </tr>
@@ -66,7 +67,7 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
 
         {transactions.length === 0 && (
           <div className={styles.emptyState}>
-            <CircleAlert size={22} strokeWidth={1.5} color="#6B7580" />
+            <Empty/>
             <p>شما هنوز تراکنشی وارد نکرده‌اید</p>
           </div>
         )}

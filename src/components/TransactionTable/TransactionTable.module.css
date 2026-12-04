@@ -10,6 +10,9 @@
   width: 100%;
 }
 
+.table tbody tr {
+    color: var(--text);
+  }
 .emptyState {
   position: absolute;
   top: 50%;
@@ -51,16 +54,18 @@
   background-color: var(--primary-dblue);
   color: var(--white-color);
   border: none;
-  border-radius: var(--border-radius);
-  padding: 10px 30px;
+  border-radius: 8px;
+  padding: 4px 24px;
   cursor: pointer;
   font-family: inherit;
-  font-size: inherit;
+  font-size: 20px;
+  font-weight: 400;
   width: 199px;
+  height: 48px;
   flex-direction: row-reverse;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .table th,
@@ -98,6 +103,10 @@
 
   .currency {
     display: inline;
+  }
+
+  .header h2 {
+    font-size: 20px;
   }
 
   .table tbody tr {

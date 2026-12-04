@@ -77,11 +77,12 @@
 
 .actions button {
   flex: unset;
-  min-width: 70px;
+  min-width: 75px;
   padding: 10px 20px;
   border-radius: 9px;
   cursor: pointer;
   font: inherit;
+  border: 1.5px #DCDFE3;
 }
 
 .actions button[type='submit'] {

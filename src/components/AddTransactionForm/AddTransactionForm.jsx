@@ -1,8 +1,8 @@
-import { CalendarDays } from 'lucide-react';
 import { useState } from 'react';
+import { Calendar, Cross } from '../Icons/Icons';
 import styles from './AddTransactionForm.module.css';
 
-function AddTransactionForm({ onClose, onAddTransaction }) {
+function addTransactionForm({ onClose, onAddTransaction }) {
   const [formData, setFormData] = useState({
     date: '',
     amount: '',
@@ -49,7 +49,7 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
             className={styles.closeButton}
             onClick={onClose}
           >
-            ×
+           <Cross />
           </button>
         </div>
 
@@ -65,7 +65,7 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
                 onChange={handleChange}
               />
 
-              <CalendarDays className={styles.calendarIcon} />
+              <Calendar className={styles.calendarIcon} />
             </div>
           </div>
 
@@ -128,4 +128,4 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
     </div>
   );
 }
-export default AddTransactionForm;
+export default addTransactionForm;
