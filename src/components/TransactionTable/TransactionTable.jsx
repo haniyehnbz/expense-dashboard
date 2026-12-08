@@ -3,7 +3,7 @@ import { formatNumber, formatAmount } from './formatNumber';
 import styles from './TransactionTable.module.css';
 
 
-function TransactionTable({ transactions, onAddClick, onDelete }) {
+function TransactionTable({ transactions, onAddClick }) {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -53,12 +53,9 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
                 <td className={styles.description}>{item.description}</td>
 
                 <td>
-                  <button
-                    onClick={() => onDelete(item.id)}
-                    aria-label="حذف تراکنش"
-                  >
+                 
                     <Trash/>
-                  </button>
+                  
                 </td>
               </tr>
             ))}
