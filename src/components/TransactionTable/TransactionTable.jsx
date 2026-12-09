@@ -2,13 +2,12 @@ import { Plus, Trash, Empty } from '../Icons/Icons';
 import { formatNumber, formatAmount } from './formatNumber';
 import styles from './TransactionTable.module.css';
 
-
 function TransactionTable({ transactions, onAddClick }) {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
         <button onClick={onAddClick}>
-         <Plus />
+          <Plus />
           افزودن تراکنش
         </button>
         <h2>تراکنش‌ها</h2>
@@ -30,7 +29,7 @@ function TransactionTable({ transactions, onAddClick }) {
           <tbody>
             {transactions.map((item) => (
               <tr key={item.id}>
-                <td>{formatNumber(item.date)}</td>
+                <td>{new Date(item.date).toLocaleDateString('fa-IR')}</td>
 
                 {item.type === 'income' ? (
                   <td className={styles.income}>
@@ -53,9 +52,7 @@ function TransactionTable({ transactions, onAddClick }) {
                 <td className={styles.description}>{item.description}</td>
 
                 <td>
-                 
-                    <Trash/>
-                  
+                  <Trash />
                 </td>
               </tr>
             ))}
@@ -64,7 +61,7 @@ function TransactionTable({ transactions, onAddClick }) {
 
         {transactions.length === 0 && (
           <div className={styles.emptyState}>
-            <Empty/>
+            <Empty />
             <p>شما هنوز تراکنشی وارد نکرده‌اید</p>
           </div>
         )}

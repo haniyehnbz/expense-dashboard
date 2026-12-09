@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Calendar, Cross } from '../Icons/Icons';
 import styles from './AddTransactionForm.module.css';
 
-function addTransactionForm({ onClose, onAddTransaction }) {
+function AddTransactionForm({ onClose, onAddTransaction }) {
   const [formData, setFormData] = useState({
     date: '',
     amount: '',
@@ -49,7 +49,7 @@ function addTransactionForm({ onClose, onAddTransaction }) {
             className={styles.closeButton}
             onClick={onClose}
           >
-           <Cross />
+            <Cross />
           </button>
         </div>
 
@@ -59,12 +59,17 @@ function addTransactionForm({ onClose, onAddTransaction }) {
 
             <div className={styles.dateInputWrapper}>
               <input
-                type="text"
+                type="date"
                 name="date"
                 value={formData.date}
                 onChange={handleChange}
+                required
               />
-
+              <span className={styles.dateDisplay}>
+                {formData.date
+                  ? new Date(formData.date).toLocaleDateString('fa-IR')
+                  : ''}
+              </span>
               <Calendar className={styles.calendarIcon} />
             </div>
           </div>
@@ -128,4 +133,4 @@ function addTransactionForm({ onClose, onAddTransaction }) {
     </div>
   );
 }
-export default addTransactionForm;
+export default AddTransactionForm;
