@@ -1,5 +1,5 @@
-import { CalendarDays } from 'lucide-react';
 import { useState } from 'react';
+import { Calendar, Cross } from '../Icons/Icons';
 import styles from './AddTransactionForm.module.css';
 
 function AddTransactionForm({ onClose, onAddTransaction }) {
@@ -27,12 +27,20 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
       return;
     }
 
-    if (Number(formData.amount) <= 0) {
-      alert('مبلغ باید بیشتر از صفر باشد');
+    const amount = Number(
+      formData.amount.replace(/[۰-۹]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
+    );
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      alert('لطفاً مبلغ معتبر و بزرگ‌تر از صفر وارد کنید');
       return;
     }
 
-    onAddTransaction(formData);
+    onAddTransaction({
+      ...formData,
+      amount,
+    });
+
     onClose();
   }
 
@@ -49,7 +57,7 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
             className={styles.closeButton}
             onClick={onClose}
           >
-            ×
+            <Cross />
           </button>
         </div>
 
@@ -59,13 +67,18 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
 
             <div className={styles.dateInputWrapper}>
               <input
-                type="text"
+                type="date"
                 name="date"
                 value={formData.date}
                 onChange={handleChange}
+                required
               />
-
-              <CalendarDays className={styles.calendarIcon} />
+              <span className={styles.dateDisplay}>
+                {formData.date
+                  ? new Date(formData.date).toLocaleDateString('fa-IR')
+                  : ''}
+              </span>
+              <Calendar className={styles.calendarIcon} />
             </div>
           </div>
 
