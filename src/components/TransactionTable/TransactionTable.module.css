@@ -11,8 +11,8 @@
 }
 
 .table tbody tr {
-    color: var(--text);
-  }
+  color: var(--text);
+}
 .emptyState {
   position: absolute;
   top: 50%;
@@ -48,6 +48,7 @@
 
 .header h2 {
   margin: 0;
+  
 }
 
 .header button {
@@ -109,6 +110,12 @@
     font-size: 20px;
   }
 
+  .header button {
+    padding: 4px 18px;
+    font-size: 17px;
+    width: 170px;
+  }
+
   .table tbody tr {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -132,6 +139,13 @@
     grid-column: 1;
     grid-row: 1;
   }
+
+.table tbody td:last-child {
+        grid-area: delete;
+        display: flex;
+        justify-content: flex-end;
+    }
+
 
   .income,
   .expense {

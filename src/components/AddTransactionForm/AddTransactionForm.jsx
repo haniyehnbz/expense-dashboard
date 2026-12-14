@@ -27,12 +27,20 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
       return;
     }
 
-    if (Number(formData.amount) <= 0) {
-      alert('مبلغ باید بیشتر از صفر باشد');
+    const amount = Number(
+      formData.amount.replace(/[۰-۹]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
+    );
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      alert('لطفاً مبلغ معتبر و بزرگ‌تر از صفر وارد کنید');
       return;
     }
 
-    onAddTransaction(formData);
+    onAddTransaction({
+      ...formData,
+      amount,
+    });
+
     onClose();
   }
 
