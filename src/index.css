@@ -26,8 +26,6 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 70%;
   margin: 0 auto;
   text-align: center;
   min-height: 100svh;
