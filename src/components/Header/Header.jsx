@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
-
+import styles from './Header.module.css';
+import { Logo} from '../Icons/Icons';
 function Header(){
 return(
-     <header>
-        <nav>
-            <Link to="/dashboard">داشبورد</Link>
-            <Link to="/expenses">لیست هزینه‌ها</Link>
+     <header className={styles.header}>
+        <nav className={styles.nav}>
+            <div className={styles.logo}> <Logo /></div>
+            <Link to="/dashboard" className={styles.link} >داشبورد</Link>
+            <Link to="/expenses" className={styles.link} >لیست هزینه‌ها</Link>
         </nav>
      </header>
 )
