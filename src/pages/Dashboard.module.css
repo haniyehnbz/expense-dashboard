@@ -1,0 +1,29 @@
+.container {
+  margin: 20px 15% 20px 15%;
+  background-color: #dfe2e5;
+  padding-top: 14px;
+  align-items: center;
+}
+.card {
+  min-height: 800px;
+  min-height: 120px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background-color: #fff;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.card h1 {
+  font-size: 20px;
+  text-align: right;
+  margin: 0;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .container {
+    margin: 15px 5%;
+  }
+}

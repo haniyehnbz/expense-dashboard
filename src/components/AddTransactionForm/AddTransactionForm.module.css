@@ -17,7 +17,6 @@
   direction: rtl;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
   text-align: right;
-  transform: translateY(-13%);
 }
 
 .header {

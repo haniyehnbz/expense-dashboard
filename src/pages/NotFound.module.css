@@ -1,0 +1,12 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 30px);
+}
+
+.image {
+  width: 300px;
+  max-width: 90%;
+  height: auto;
+}

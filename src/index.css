@@ -26,8 +26,6 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 70%;
   margin: 0 auto;
   text-align: center;
   min-height: 100svh;
@@ -41,10 +39,4 @@ h2 {
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
-}
-
-@media (max-width: 768px) {
-  #root {
-    max-width: 90%;
-  }
 }

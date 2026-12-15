@@ -35,7 +35,7 @@
   border-radius: var(--border-radius);
   overflow: hidden;
   padding: 35px 30px;
-  margin: 30px 0;
+  margin: 30px 15% 30px 15%;
   font-weight: 500;
 }
 
@@ -48,7 +48,6 @@
 
 .header h2 {
   margin: 0;
-  
 }
 
 .header button {
@@ -98,6 +97,10 @@
 }
 
 @media (max-width: 768px) {
+  .container {
+    margin: 30px 5%;
+  }
+
   .table thead {
     display: none;
   }
@@ -140,12 +143,11 @@
     grid-row: 1;
   }
 
-.table tbody td:last-child {
-        grid-area: delete;
-        display: flex;
-        justify-content: flex-end;
-    }
-
+  .table tbody td:last-child {
+    grid-area: delete;
+    display: flex;
+    justify-content: flex-end;
+  }
 
   .income,
   .expense {

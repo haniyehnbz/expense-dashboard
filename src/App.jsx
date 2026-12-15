@@ -1,44 +1,19 @@
-import { useEffect, useState } from 'react';
-import TransactionTable from './components/TransactionTable/TransactionTable.jsx';
-import AddTransactionForm from './components/AddTransactionForm/AddTransactionForm.jsx';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Layout from './Layout.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import Expenses from './pages/Expenses.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 function App() {
-  const [transactions, setTransactions] = useState(() => {
-    const savedTransactions = localStorage.getItem('expenseTrackerData');
-
-    return savedTransactions ? JSON.parse(savedTransactions) : [];
-  });
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  useEffect(() => {
-    localStorage.setItem('expenseTrackerData', JSON.stringify(transactions));
-  }, [transactions]);
-
-  function addTransaction(newTransaction) {
-    const transaction = {
-      ...newTransaction,
-      id: Date.now(),
-      amount: Number(newTransaction.amount),
-    };
-
-    setTransactions((prev) => [transaction, ...prev]);
-  }
-
   return (
-    <>
-      <TransactionTable
-        transactions={transactions}
-        onAddClick={() => setIsModalOpen(true)}
-      />
-
-      {isModalOpen && (
-        <AddTransactionForm
-          onClose={() => setIsModalOpen(false)}
-          onAddTransaction={addTransaction}
-        />
-      )}
-    </>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Navigate to="/dashboard" replace />} />
+        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="expenses" element={<Expenses />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
 
