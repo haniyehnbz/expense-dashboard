@@ -1,5 +1,5 @@
 import { Plus, Trash, Empty } from '../Icons/Icons';
-import { formatNumber, formatAmount } from './formatNumber';
+import { formatAmount } from './formatNumber';
 import styles from './TransactionTable.module.css';
 
 function TransactionTable({ transactions, onAddClick }) {
