@@ -1,5 +1,7 @@
+import notFoundImage from '../assets/Frame.svg';
+
 function NotFound() {
-  return <h1>صفحه مورد نظر پیدا نشد!</h1>;
+  return <img src={notFoundImage} alt="صفحه مورد نظر پیدا نشد" />;
 }
 
 export default NotFound;
