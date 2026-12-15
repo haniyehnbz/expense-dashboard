@@ -7,7 +7,9 @@ function Expenses() {
   const [transactions, setTransactions] = useState(() => {
     const savedTransactions = localStorage.getItem('expenseTrackerData');
 
-    return savedTransactions ? JSON.parse(savedTransactions) : initialTransactions;
+    return savedTransactions
+      ? JSON.parse(savedTransactions)
+      : initialTransactions;
   });
 
   const [isModalOpen, setIsModalOpen] = useState(false);
