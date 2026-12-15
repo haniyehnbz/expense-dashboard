@@ -1,5 +1,14 @@
+import styles from './Dashboard.module.css';
+
 function Dashboard() {
-  return <h1>صفحه داشبورد</h1>;
+  return(
+<div className={styles.container}>
+  <div className={styles.card}>
+    <h1>داشبورد</h1>
+  </div>
+</div>
+
+  );
 }
 
 export default Dashboard;
