@@ -28,3 +28,20 @@
   color: #222;
   background-color: #fff;
 }
+
+.links {display: flex;
+  align-items: center;
+  height: 100%;
+  direction: rtl;
+}
+
+.active {
+  background-color: var(--primary-dblue);
+  color: var(--white-color);
+}
+
+@media (max-width: 768px) {
+  .nav {
+    justify-content: space-between;
+  }
+}
