@@ -97,6 +97,12 @@
 }
 
 @media (max-width: 768px) {
+
+.container{
+  margin: 30px 5%;
+    
+}
+
   .table thead {
     display: none;
   }

@@ -22,3 +22,10 @@
   margin: 0;
   font-weight: 600;
 }
+@media (max-width: 768px) {
+
+.container{
+  margin: 15px 5%;
+    
+}
+}

@@ -40,9 +40,3 @@ h2 {
   letter-spacing: -0.24px;
   margin: 0 0 8px;
 }
-
-@media (max-width: 768px) {
-  #root {
-    max-width: 90%;
-  }
-}
