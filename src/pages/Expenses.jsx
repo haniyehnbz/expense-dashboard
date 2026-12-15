@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import TransactionTable from './components/TransactionTable/TransactionTable.jsx';
-import AddTransactionForm from './components/AddTransactionForm/AddTransactionForm.jsx';
+import TransactionTable from '../components/TransactionTable/TransactionTable.jsx';
+import AddTransactionForm from '../components/AddTransactionForm/AddTransactionForm.jsx';
 
 function Expenses() {
   const [transactions, setTransactions] = useState(() => {
