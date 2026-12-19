@@ -2,7 +2,7 @@ import { Plus, Trash, Empty } from '../Icons/Icons';
 import { formatAmount } from './formatNumber';
 import styles from './TransactionTable.module.css';
 
-function TransactionTable({ transactions, onAddClick }) {
+function TransactionTable({ transactions, onAddClick, onDelete }) {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -52,7 +52,12 @@ function TransactionTable({ transactions, onAddClick }) {
                 <td className={styles.description}>{item.description}</td>
 
                 <td>
-                  <Trash />
+                 <button
+  className={styles.deleteButton}
+  onClick={() => onDelete(item.id)}
+>
+  <Trash />
+</button>
                 </td>
               </tr>
             ))}
