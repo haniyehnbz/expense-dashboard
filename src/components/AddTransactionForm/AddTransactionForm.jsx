@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Calendar, Cross } from '../Icons/Icons';
 import styles from './AddTransactionForm.module.css';
+import { parseAmount } from '../../utils/amount.js';
+import { parseJalaliDate } from '../../utils/jalaliDate.js';
 
 function AddTransactionForm({ onClose, onAddTransaction }) {
   const [formData, setFormData] = useState({
@@ -10,6 +12,8 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
     description: '',
   });
 
+  const [errors, setErrors] = useState({});
+
   function handleChange(event) {
     const { name, value } = event.target;
 
@@ -17,31 +21,59 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
       ...prev,
       [name]: value,
     }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: undefined,
+    }));
   }
 
   function handleSubmit(event) {
     event.preventDefault();
 
-    if (!formData.date || !formData.amount || !formData.description) {
-      alert('لطفاً تمام فیلدها را پر کنید');
+    const { date, error: dateError } = parseJalaliDate(formData.date);
+    const amount = parseAmount(formData.amount);
+    const description = formData.description.trim();
+
+    const newErrors = {};
+    let hasError = false;
+
+    if (dateError) {
+      newErrors.date = dateError;
+      hasError = true;
+    }
+
+    if (amount === null) {
+      newErrors.amount = 'مبلغ باید یک عدد صحیح بزرگ‌تر از صفر باشد';
+      hasError = true;
+    }
+
+    if (description === '') {
+      newErrors.description = 'شرح را وارد کنید';
+      hasError = true;
+    }
+
+    if (hasError) {
+      setErrors(newErrors);
       return;
     }
 
-    const amount = Number(
-      formData.amount.replace(/[۰-۹]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
-    );
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-      alert('لطفاً مبلغ معتبر و بزرگ‌تر از صفر وارد کنید');
-      return;
-    }
+    setErrors({});
 
     onAddTransaction({
       ...formData,
+      date,
       amount,
+      description,
     });
 
     onClose();
+  }
+
+  function renderError(name) {
+    if (errors[name]) {
+      return <p className={styles.error}>{errors[name]}</p>;
+    }
   }
 
   return (
@@ -61,37 +93,38 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
+        <form onSubmit={handleSubmit} className={styles.form} noValidate>
           <div className={styles.field}>
             <label>تاریخ</label>
 
-            <div className={styles.dateInputWrapper}>
-              <input
-                type="date"
-                name="date"
-                value={formData.date}
-                onChange={handleChange}
-                required
-              />
-              <span className={styles.dateDisplay}>
-                {formData.date
-                  ? new Date(formData.date).toLocaleDateString('fa-IR')
-                  : ''}
-              </span>
-              <Calendar className={styles.calendarIcon} />
+            <div className={styles.inputGroup}>
+              <div className={styles.dateInputWrapper}>
+                <input
+                  type="text"
+                  name="date"
+                  value={formData.date}
+                  onChange={handleChange}
+                />
+                <Calendar className={styles.calendarIcon} />
+              </div>
+
+              {renderError('date')}
             </div>
           </div>
 
           <div className={styles.field}>
             <label>مبلغ (تومان)</label>
-            <input
-              type="text"
-              name="amount"
-              value={formData.amount}
-              onChange={handleChange}
-            />
-          </div>
 
+            <div className={styles.inputGroup}>
+              <input
+                type="text"
+                name="amount"
+                value={formData.amount}
+                onChange={handleChange}
+              />
+              {renderError('amount')}
+            </div>
+          </div>
           <div className={styles.field}>
             <label>نوع تراکنش</label>
 
@@ -122,12 +155,16 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
 
           <div className={styles.field}>
             <label>شرح</label>
-            <input
-              type="text"
-              name="description"
-              value={formData.description}
-              onChange={handleChange}
-            />
+
+            <div className={styles.inputGroup}>
+              <input
+                type="text"
+                name="description"
+                value={formData.description}
+                onChange={handleChange}
+              />
+              {renderError('description')}
+            </div>
           </div>
 
           <div className={styles.actions}>
