@@ -103,7 +103,7 @@
   border-radius: 8px;
   cursor: pointer;
   font: inherit;
-  border: 1.5px #dcdfe3;
+  border: 1.5px solid #dcdfe3;
 }
 
 .actions button[type='submit'] {
@@ -194,6 +194,7 @@
   .header h2 {
     font-weight: 500;
     font-size: 16px;
+    transform: translateY(20px);
   }
   .closeButton {
     display: none;
@@ -207,7 +208,7 @@
   .actions button {
     flex: 1;
     min-width: 0;
-    padding: 14px;
+    padding: 10px;
     font-size: 16px;
   }
 }
