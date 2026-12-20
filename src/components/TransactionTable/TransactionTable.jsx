@@ -1,5 +1,5 @@
 import { Plus, Trash, Empty } from '../Icons/Icons';
-import { formatAmount } from './formatNumber';
+import { formatAmount, formatDate } from './formatNumber';
 import styles from './TransactionTable.module.css';
 
 function TransactionTable({ transactions, onAddClick, onDelete }) {
@@ -29,7 +29,7 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
           <tbody>
             {transactions.map((item) => (
               <tr key={item.id}>
-                <td>{new Date(item.date).toLocaleDateString('fa-IR')}</td>
+                <td>{formatDate(item.date)}</td>
 
                 {item.type === 'income' ? (
                   <td className={styles.income}>
