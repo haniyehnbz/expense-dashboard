@@ -138,15 +138,7 @@
   text-align: right;
 }
 
-.dateDisplay {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: var(--text);
-  font: inherit;
-}
+
 
 .calendarIcon {
   position: absolute;
