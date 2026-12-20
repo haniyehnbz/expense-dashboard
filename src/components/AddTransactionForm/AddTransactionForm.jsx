@@ -95,11 +95,12 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
 
         <form onSubmit={handleSubmit} className={styles.form} noValidate>
           <div className={styles.field}>
-            <label>تاریخ</label>
+            <label htmlFor="date">تاریخ</label>
 
             <div className={styles.inputGroup}>
               <div className={styles.dateInputWrapper}>
                 <input
+                  id="date"
                   type="text"
                   name="date"
                   value={formData.date}
@@ -113,10 +114,11 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
           </div>
 
           <div className={styles.field}>
-            <label>مبلغ (تومان)</label>
+            <label htmlFor="amount">مبلغ (تومان)</label>
 
             <div className={styles.inputGroup}>
               <input
+                id="amount"
                 type="text"
                 name="amount"
                 value={formData.amount}
@@ -154,10 +156,11 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
           </div>
 
           <div className={styles.field}>
-            <label>شرح</label>
+            <label htmlFor="description">شرح</label>
 
             <div className={styles.inputGroup}>
               <input
+                id="description"
                 type="text"
                 name="description"
                 value={formData.description}
