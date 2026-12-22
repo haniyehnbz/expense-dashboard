@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { TransactionContext } from '../../context/TransactionContext.jsx';
+import { TransactionContext } from '../../context/TransactionContext.js';
 import { Plus, Trash, Empty } from '../Icons/Icons';
 import { formatAmount, formatDate } from './formatNumber';
 import styles from './TransactionTable.module.css';

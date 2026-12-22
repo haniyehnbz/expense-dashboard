@@ -3,7 +3,7 @@ import { Calendar, Cross } from '../Icons/Icons';
 import styles from './AddTransactionForm.module.css';
 import { parseAmount } from '../../utils/amount.js';
 import { parseJalaliDate } from '../../utils/jalaliDate.js';
-import { TransactionContext } from '../../context/TransactionContext.jsx';
+import { TransactionContext } from '../../context/TransactionContext.js';
 
 function AddTransactionForm({ onClose }) {
   const { dispatch } = useContext(TransactionContext);
