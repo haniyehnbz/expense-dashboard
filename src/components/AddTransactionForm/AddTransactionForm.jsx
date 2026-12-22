@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { Calendar, Cross } from '../Icons/Icons';
 import styles from './AddTransactionForm.module.css';
 import { parseAmount } from '../../utils/amount.js';
 import { parseJalaliDate } from '../../utils/jalaliDate.js';
+import { TransactionContext } from '../../context/TransactionContext.jsx';
 
-function AddTransactionForm({ onClose, onAddTransaction }) {
+function AddTransactionForm({ onClose }) {
+  const { dispatch } = useContext(TransactionContext);
   const [formData, setFormData] = useState({
     date: '',
     amount: '',
@@ -60,11 +62,15 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
 
     setErrors({});
 
-    onAddTransaction({
-      ...formData,
-      date,
-      amount,
-      description,
+    dispatch({
+      type: 'ADD_TRANSACTION',
+      payload: {
+        ...formData,
+        id: Date.now(),
+        date,
+        amount,
+        description,
+      },
     });
 
     onClose();
