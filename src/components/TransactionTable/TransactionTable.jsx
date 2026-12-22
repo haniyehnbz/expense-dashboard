@@ -52,12 +52,12 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
                 <td className={styles.description}>{item.description}</td>
 
                 <td>
-                 <button
-  className={styles.deleteButton}
-  onClick={() => onDelete(item.id)}
->
-  <Trash />
-</button>
+                  <button
+                    className={styles.deleteButton}
+                    onClick={() => onDelete(item.id)}
+                  >
+                    <Trash />
+                  </button>
                 </td>
               </tr>
             ))}
