@@ -17,18 +17,37 @@ function AddTransactionForm({ onClose }) {
   const [errors, setErrors] = useState({});
 
   function handleChange(event) {
-    const { name, value } = event.target;
+  const { name, value } = event.target;
 
+  if (name === 'date') {
+    const digits = value.replace(/[^0-9۰-۹]/g, '').slice(0, 8);
+
+    let formattedDate = digits.slice(0, 4);
+
+    if (digits.length > 4) {
+      formattedDate += '/' + digits.slice(4, 6);
+    }
+
+    if (digits.length > 6) {
+      formattedDate += '/' + digits.slice(6, 8);
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      date: formattedDate,
+    }));
+  } else {
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-
-    setErrors((prev) => ({
-      ...prev,
-      [name]: undefined,
-    }));
   }
+
+  setErrors((prev) => ({
+    ...prev,
+    [name]: undefined,
+  }));
+}
 
   function handleSubmit(event) {
     event.preventDefault();
