@@ -78,58 +78,59 @@ npm run dev
 پس از اجرا، آدرس محلی نمایش‌داده‌شده توسط Vite را در مرورگر باز کنید.
 
 دستورات قابل استفاده (Available Scripts)
-دستور	توضیحات
-npm run dev	اجرای سرور توسعه
-npm run build	ساخت نسخه نهایی پروژه
-npm run preview	مشاهده نسخه Production
-npm run lint	بررسی کد با ESLint
-npm run format	قالب‌بندی فایل‌ها با Prettier
-npm run format:check	بررسی یکپارچگی قالب‌بندی کد
+دستور توضیحات
+npm run dev اجرای سرور توسعه
+npm run build ساخت نسخه نهایی پروژه
+npm run preview مشاهده نسخه Production
+npm run lint بررسی کد با ESLint
+npm run format قالب‌بندی فایل‌ها با Prettier
+npm run format:check بررسی یکپارچگی قالب‌بندی کد
 ساختار پروژه (Project Structure)
 text
 src/
 ├── assets/
-│   └── Frame.svg
+│ └── Frame.svg
 ├── components/
-│   ├── AddTransactionForm/
-│   │   ├── AddTransactionForm.jsx
-│   │   └── AddTransactionForm.module.css
-│   ├── Header/
-│   │   ├── Header.jsx
-│   │   └── Header.module.css
-│   ├── Icons/
-│   │   └── Icons.jsx
-│   └── TransactionTable/
-│       ├── TransactionTable.jsx
-│       ├── TransactionTable.module.css
-│       └── formatNumber.js
+│ ├── AddTransactionForm/
+│ │ ├── AddTransactionForm.jsx
+│ │ └── AddTransactionForm.module.css
+│ ├── Header/
+│ │ ├── Header.jsx
+│ │ └── Header.module.css
+│ ├── Icons/
+│ │ └── Icons.jsx
+│ └── TransactionTable/
+│ ├── TransactionTable.jsx
+│ ├── TransactionTable.module.css
+│ └── formatNumber.js
 ├── context/
-│   ├── TransactionContext.js
-│   ├── TransactionProvider.jsx
-│   └── transactionReducer.js
+│ ├── TransactionContext.js
+│ ├── TransactionProvider.jsx
+│ └── transactionReducer.js
 ├── data/
-│   └── transactions.js
+│ └── transactions.js
 ├── pages/
-│   ├── Dashboard.jsx
-│   ├── Dashboard.module.css
-│   ├── Expenses.jsx
-│   ├── NotFound.jsx
-│   └── NotFound.module.css
+│ ├── Dashboard.jsx
+│ ├── Dashboard.module.css
+│ ├── Expenses.jsx
+│ ├── NotFound.jsx
+│ └── NotFound.module.css
 ├── utils/
-│   ├── amount.js
-│   ├── digits.js
-│   └── jalaliDate.js
+│ ├── amount.js
+│ ├── digits.js
+│ └── jalaliDate.js
 ├── App.jsx
 ├── App.css
 ├── Layout.jsx
 ├── index.css
 └── main.jsx
 مسیرها (Routes)
-مسیر	صفحه	توضیحات
-/	-	هدایت خودکار به /dashboard
-/dashboard	Dashboard	صفحه داشبورد
-/expenses	Expenses	جدول تراکنش‌ها و فرم افزودن تراکنش
-*	NotFound	هر مسیر تعریف‌نشده دیگر (صفحه ۴۰۴)
+مسیر صفحه توضیحات
+/ - هدایت خودکار به /dashboard
+/dashboard Dashboard صفحه داشبورد
+/expenses Expenses جدول تراکنش‌ها و فرم افزودن تراکنش
+
+- NotFound هر مسیر تعریف‌نشده دیگر (صفحه ۴۰۴)
 
 صفحات داشبورد و لیست هزینه‌ها فرزند Layout هستند و هدر در همه صفحات (از جمله ۴۰۴) نمایش داده می‌شود.
 
@@ -193,21 +194,21 @@ formatNumber
 شامل توابع کمکی برای قالب‌بندی تاریخ و مبالغ تراکنش‌ها با استفاده از ارقام فارسی و جداکننده هزارگان است.
 
 توابع کمکی (Utils)
-فایل	توضیحات
-digits.js	تبدیل ارقام فارسی به انگلیسی (toEnglishDigits) و برعکس (toPersianDigits)
-amount.js	تابع parseAmount: ارقام فارسی و جداکننده هزارگان را حذف و نرمال می‌کند و فقط عدد صحیح مثبت را برمی‌گرداند (در غیر این صورت null)
-jalaliDate.js	تابع parseJalaliDate: تاریخ شمسی را با فرمت YYYY/MM/DD بررسی و نرمال می‌کند و در صورت نامعتبر بودن پیام خطا برمی‌گرداند
+فایل توضیحات
+digits.js تبدیل ارقام فارسی به انگلیسی (toEnglishDigits) و برعکس (toPersianDigits)
+amount.js تابع parseAmount: ارقام فارسی و جداکننده هزارگان را حذف و نرمال می‌کند و فقط عدد صحیح مثبت را برمی‌گرداند (در غیر این صورت null)
+jalaliDate.js تابع parseJalaliDate: تاریخ شمسی را با فرمت YYYY/MM/DD بررسی و نرمال می‌کند و در صورت نامعتبر بودن پیام خطا برمی‌گرداند
 ساختار اطلاعات تراکنش (Data Model)
 
 هر تراکنش از ساختار زیر پیروی می‌کند:
 
 js
 {
-  id: 1,
-  date: '1404/06/31',
-  description: 'قسط آخر پروژه کاریار',
-  amount: 3100000,
-  type: 'income', // 'income' or 'expense'
+id: 1,
+date: '1404/06/31',
+description: 'قسط آخر پروژه کاریار',
+amount: 3100000,
+type: 'income', // 'income' or 'expense'
 }
 ذخیره‌سازی داده‌ها (Data Persistence)
 

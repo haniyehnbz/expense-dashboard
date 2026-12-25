@@ -91,3 +91,8 @@ function isJalaliLeapYear(year) {
 
   return leap === 0;
 }
+export function sortTransactionsByDate(transactions) {
+  return [...transactions].sort((a, b) => {
+    return b.date.localeCompare(a.date);
+  });
+}

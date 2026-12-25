@@ -1,5 +1,4 @@
 import { useReducer, useEffect } from 'react';
-import initialTransactions from '../data/transactions.js';
 import { TransactionContext } from './TransactionContext.js';
 import transactionReducer from './transactionReducer.js';
 
@@ -8,10 +7,10 @@ const STORAGE_KEY = 'expenseTrackerData';
 function loadTransactions() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(saved) ? saved : initialTransactions;
+    return Array.isArray(saved) ? saved : [];
   } catch (error) {
     console.warn('Could not load transactions:', error);
-    return initialTransactions;
+    return [];
   }
 }
 
