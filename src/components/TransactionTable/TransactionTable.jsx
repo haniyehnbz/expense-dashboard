@@ -1,8 +1,11 @@
+import { useContext } from 'react';
+import { TransactionContext } from '../../context/TransactionContext.js';
 import { Plus, Trash, Empty } from '../Icons/Icons';
 import { formatAmount, formatDate } from './formatNumber';
 import styles from './TransactionTable.module.css';
 
-function TransactionTable({ transactions, onAddClick, onDelete }) {
+function TransactionTable({ onAddClick }) {
+  const { state: transactions, dispatch } = useContext(TransactionContext);
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -54,7 +57,12 @@ function TransactionTable({ transactions, onAddClick, onDelete }) {
                 <td>
                   <button
                     className={styles.deleteButton}
-                    onClick={() => onDelete(item.id)}
+                    onClick={() =>
+                      dispatch({
+                        type: 'DELETE_TRANSACTION',
+                        payload: item.id,
+                      })
+                    }
                   >
                     <Trash />
                   </button>

@@ -2,7 +2,7 @@
 
 یک داشبورد ساده و واکنش‌گرا برای مدیریت تراکنش‌های مالی که با استفاده از React توسعه داده شده است.
 
-این پروژه با هدف تمرین مفاهیم پایه React، از جمله مدیریت State، مدیریت رویدادها، رندر شرطی و مسیریابی (Routing) توسعه داده شده است. برنامه چندصفحه‌ای است و کاربران می‌توانند تراکنش‌های درآمد و هزینه را از طریق یک فرم در قالب مودال به لیست تراکنش‌ها اضافه یا از آن حذف کنند.
+این پروژه با هدف تمرین مفاهیم پایه React، از جمله مدیریت State، مدیریت رویدادها، رندر شرطی، مسیریابی (Routing) و مدیریت وضعیت سراسری (Context API) توسعه داده شده است. برنامه چندصفحه‌ای است و کاربران می‌توانند تراکنش‌های درآمد و هزینه را از طریق یک فرم در قالب مودال به لیست تراکنش‌ها اضافه یا از آن حذف کنند.
 
 امکانات پروژه (Features)
 ساختار چندصفحه‌ای با مسیریابی سمت کاربر (داشبورد، لیست هزینه‌ها و صفحه ۴۰۴)
@@ -11,6 +11,7 @@ Layout ثابت شامل هدر محصول که در تمام صفحات نما�
 نمایش صفحه ۴۰۴ برای هر مسیر نامعتبر
 نمایش تراکنش‌های مالی در قالب یک جدول
 تفکیک مبالغ درآمد و هزینه در ستون‌های جداگانه
+مدیریت سراسری تراکنش‌ها با Context API و useReducer، بدون Prop Drilling
 افزودن تراکنش جدید (درآمد یا هزینه) از طریق فرم مودال
 حذف تراکنش از جدول با دکمه حذف
 دریافت اطلاعات تراکنش شامل تاریخ، مبلغ، نوع و شرح
@@ -39,14 +40,15 @@ ESLint: بررسی کیفیت کد و شناسایی خطاهای احتمالی
 Prettier: قالب‌بندی کد
 Web Storage API (localStorage): ذخیره و بازیابی دائمی لیست تراکنش‌ها در مرورگر
 مفاهیم React استفاده‌شده (React Concepts)
-useState: مدیریت وضعیت تراکنش‌ها، نمایش مودال، اطلاعات فرم و خطاها
+useState: مدیریت نمایش مودال، اطلاعات فرم و خطاها
 Event Handling: مدیریت رویدادهایی مانند onClick، onChange و onSubmit
-Lifting State Up: انتقال مدیریت وضعیت تراکنش‌ها به کامپوننت والد (Expenses)
+Context API: اشتراک state و dispatch با createContext، Provider و useContext برای جلوگیری از Prop Drilling
+useReducer: مدیریت لیست تراکنش‌ها با اکشن‌های ADD_TRANSACTION، DELETE_TRANSACTION و EDIT_TRANSACTION
 Conditional Rendering: نمایش و پنهان کردن مودال، پیام‌های خطا و وضعیت خالی بر اساس وضعیت برنامه
 Controlled Components: کنترل مقادیر ورودی فرم با استفاده از React State
-Props: انتقال اطلاعات و توابع بین کامپوننت‌ها
+Props: انتقال اطلاعات و توابع بین کامپوننت‌ها (مانند onAddClick و onClose)
 Array Methods: استفاده از map، filter و عملگر Spread برای مدیریت لیست تراکنش‌ها
-useEffect: همگام‌سازی State تراکنش‌ها با localStorage با استفاده از آرایه وابستگی [transactions]
+useEffect: همگام‌سازی State تراکنش‌ها با localStorage با استفاده از آرایه وابستگی [state]
 Lazy Initial State: خواندن داده‌ها از localStorage فقط یک‌بار و هنگام بارگذاری اولیه برنامه
 Declarative Routing: تعریف مسیرها با BrowserRouter، Routes و Route
 Layout Route و Outlet: رندر محتوای صفحات فرزند داخل یک Layout ثابت
@@ -76,54 +78,59 @@ npm run dev
 پس از اجرا، آدرس محلی نمایش‌داده‌شده توسط Vite را در مرورگر باز کنید.
 
 دستورات قابل استفاده (Available Scripts)
-دستور	توضیحات
-npm run dev	اجرای سرور توسعه
-npm run build	ساخت نسخه نهایی پروژه
-npm run preview	مشاهده نسخه Production
-npm run lint	بررسی کد با ESLint
-npm run format	قالب‌بندی فایل‌ها با Prettier
-npm run format:check	بررسی یکپارچگی قالب‌بندی کد
+دستور توضیحات
+npm run dev اجرای سرور توسعه
+npm run build ساخت نسخه نهایی پروژه
+npm run preview مشاهده نسخه Production
+npm run lint بررسی کد با ESLint
+npm run format قالب‌بندی فایل‌ها با Prettier
+npm run format:check بررسی یکپارچگی قالب‌بندی کد
 ساختار پروژه (Project Structure)
 text
 src/
 ├── assets/
-│   └── Frame.svg
+│ └── Frame.svg
 ├── components/
-│   ├── AddTransactionForm/
-│   │   ├── AddTransactionForm.jsx
-│   │   └── AddTransactionForm.module.css
-│   ├── Header/
-│   │   ├── Header.jsx
-│   │   └── Header.module.css
-│   ├── Icons/
-│   │   └── Icons.jsx
-│   └── TransactionTable/
-│       ├── TransactionTable.jsx
-│       ├── TransactionTable.module.css
-│       └── formatNumber.js
+│ ├── AddTransactionForm/
+│ │ ├── AddTransactionForm.jsx
+│ │ └── AddTransactionForm.module.css
+│ ├── Header/
+│ │ ├── Header.jsx
+│ │ └── Header.module.css
+│ ├── Icons/
+│ │ └── Icons.jsx
+│ └── TransactionTable/
+│ ├── TransactionTable.jsx
+│ ├── TransactionTable.module.css
+│ └── formatNumber.js
+├── context/
+│ ├── TransactionContext.js
+│ ├── TransactionProvider.jsx
+│ └── transactionReducer.js
 ├── data/
-│   └── transactions.js
+│ └── transactions.js
 ├── pages/
-│   ├── Dashboard.jsx
-│   ├── Dashboard.module.css
-│   ├── Expenses.jsx
-│   ├── NotFound.jsx
-│   └── NotFound.module.css
+│ ├── Dashboard.jsx
+│ ├── Dashboard.module.css
+│ ├── Expenses.jsx
+│ ├── NotFound.jsx
+│ └── NotFound.module.css
 ├── utils/
-│   ├── amount.js
-│   ├── digits.js
-│   └── jalaliDate.js
+│ ├── amount.js
+│ ├── digits.js
+│ └── jalaliDate.js
 ├── App.jsx
 ├── App.css
 ├── Layout.jsx
 ├── index.css
 └── main.jsx
 مسیرها (Routes)
-مسیر	صفحه	توضیحات
-/	-	هدایت خودکار به /dashboard
-/dashboard	Dashboard	صفحه داشبورد
-/expenses	Expenses	جدول تراکنش‌ها و فرم افزودن تراکنش
-*	NotFound	هر مسیر تعریف‌نشده دیگر (صفحه ۴۰۴)
+مسیر صفحه توضیحات
+/ - هدایت خودکار به /dashboard
+/dashboard Dashboard صفحه داشبورد
+/expenses Expenses جدول تراکنش‌ها و فرم افزودن تراکنش
+
+- NotFound هر مسیر تعریف‌نشده دیگر (صفحه ۴۰۴)
 
 صفحات داشبورد و لیست هزینه‌ها فرزند Layout هستند و هدر در همه صفحات (از جمله ۴۰۴) نمایش داده می‌شود.
 
@@ -132,7 +139,7 @@ src/
 معرفی کامپوننت‌ها (Components)
 main
 
-نقطه ورود برنامه که App را داخل BrowserRouter رندر می‌کند.
+نقطه ورود برنامه که App را داخل BrowserRouter و TransactionProvider رندر می‌کند.
 
 App
 
@@ -152,7 +159,19 @@ Dashboard
 
 Expenses
 
-صفحه لیست هزینه‌ها. وضعیت لیست تراکنش‌ها و نمایش مودال را مدیریت می‌کند و دو تابع addTransaction (افزودن تراکنش جدید با شناسه یکتا و تبدیل مبلغ به عدد) و deleteTransaction (حذف تراکنش بر اساس شناسه) را دارد. خواندن و ذخیره‌ی لیست در localStorage را با useEffect انجام می‌دهد و اطلاعات و توابع لازم را از طریق Props به TransactionTable و AddTransactionForm می‌دهد.
+صفحه لیست هزینه‌ها. فقط باز و بسته بودن مودال را مدیریت می‌کند و TransactionTable و AddTransactionForm را نمایش می‌دهد.
+
+TransactionContext
+
+Context مشترک تراکنش‌ها که با createContext ساخته شده است.
+
+TransactionProvider
+
+لیست تراکنش‌ها را با useReducer مدیریت و با localStorage همگام می‌کند و state و dispatch را در اختیار کامپوننت‌های فرزند قرار می‌دهد.
+
+transactionReducer
+
+منطق تغییر لیست: ADD_TRANSACTION (افزودن به ابتدای لیست)، DELETE_TRANSACTION (حذف بر اساس شناسه) و EDIT_TRANSACTION (جایگزینی تراکنش هم‌شناسه). ویرایش هنوز در رابط کاربری دکمه‌ای ندارد.
 
 NotFound
 
@@ -160,11 +179,11 @@ NotFound
 
 TransactionTable
 
-مسئول نمایش تراکنش‌ها در قالب جدول است. این کامپوننت اطلاعاتی مانند تاریخ، توضیحات، درآمد و هزینه را نمایش می‌دهد و برای هر ردیف یک دکمه حذف دارد که از طریق prop onDelete تراکنش را حذف می‌کند. همچنین وضعیت خالی بودن لیست را مدیریت می‌کند.
+مسئول نمایش تراکنش‌ها در قالب جدول است. این کامپوننت اطلاعاتی مانند تاریخ، توضیحات، درآمد و هزینه را نمایش می‌دهد و برای هر ردیف یک دکمه حذف دارد که با ارسال اکشن DELETE_TRANSACTION تراکنش را حذف می‌کند. لیست را مستقیماً با useContext می‌خواند. همچنین وضعیت خالی بودن لیست را مدیریت می‌کند.
 
 AddTransactionForm
 
-فرم افزودن تراکنش جدید را در قالب یک مودال نمایش می‌دهد. این فرم شامل فیلدهای تاریخ، مبلغ، نوع تراکنش و شرح است. مدیریت ورودی‌ها، اعتبارسنجی اطلاعات (با کمک توابع parseJalaliDate و parseAmount)، نمایش خطای هر فیلد و ارسال فرم را بر عهده دارد. مقدار تاریخ و مبلغ پس از اعتبارسنجی به‌صورت نرمال‌شده به Expenses ارسال می‌شود.
+فرم افزودن تراکنش جدید را در قالب یک مودال نمایش می‌دهد. این فرم شامل فیلدهای تاریخ، مبلغ، نوع تراکنش و شرح است. مدیریت ورودی‌ها، اعتبارسنجی اطلاعات (با کمک توابع parseJalaliDate و parseAmount)، نمایش خطای هر فیلد و ارسال فرم را بر عهده دارد. مقدار تاریخ و مبلغ پس از اعتبارسنجی به‌صورت نرمال‌شده با اکشن ADD_TRANSACTION ارسال می‌شود.
 
 Icons
 
@@ -175,28 +194,28 @@ formatNumber
 شامل توابع کمکی برای قالب‌بندی تاریخ و مبالغ تراکنش‌ها با استفاده از ارقام فارسی و جداکننده هزارگان است.
 
 توابع کمکی (Utils)
-فایل	توضیحات
-digits.js	تبدیل ارقام فارسی به انگلیسی (toEnglishDigits) و برعکس (toPersianDigits)
-amount.js	تابع parseAmount: ارقام فارسی و جداکننده هزارگان را حذف و نرمال می‌کند و فقط عدد صحیح مثبت را برمی‌گرداند (در غیر این صورت null)
-jalaliDate.js	تابع parseJalaliDate: تاریخ شمسی را با فرمت YYYY/MM/DD بررسی و نرمال می‌کند و در صورت نامعتبر بودن پیام خطا برمی‌گرداند
+فایل توضیحات
+digits.js تبدیل ارقام فارسی به انگلیسی (toEnglishDigits) و برعکس (toPersianDigits)
+amount.js تابع parseAmount: ارقام فارسی و جداکننده هزارگان را حذف و نرمال می‌کند و فقط عدد صحیح مثبت را برمی‌گرداند (در غیر این صورت null)
+jalaliDate.js تابع parseJalaliDate: تاریخ شمسی را با فرمت YYYY/MM/DD بررسی و نرمال می‌کند و در صورت نامعتبر بودن پیام خطا برمی‌گرداند
 ساختار اطلاعات تراکنش (Data Model)
 
 هر تراکنش از ساختار زیر پیروی می‌کند:
 
 js
 {
-  id: 1,
-  date: '1404/06/31',
-  description: 'قسط آخر پروژه کاریار',
-  amount: 3100000,
-  type: 'income', // 'income' or 'expense'
+id: 1,
+date: '1404/06/31',
+description: 'قسط آخر پروژه کاریار',
+amount: 3100000,
+type: 'income', // 'income' or 'expense'
 }
 ذخیره‌سازی داده‌ها (Data Persistence)
 
 لیست تراکنش‌ها با کلید expenseTrackerData در localStorage ذخیره می‌شود:
 
-هنگام بارگذاری: State اولیه با تابع از localStorage خوانده می‌شود. اگر داده‌ای وجود نداشته باشد، از داده‌های نمونه (data/transactions.js) استفاده می‌شود.
-هنگام تغییر: با هر تغییر در transactions (افزودن یا حذف)، یک useEffect مقدار جدید را به‌صورت رشته JSON در localStorage ذخیره می‌کند.
+هنگام بارگذاری: State اولیه در TransactionProvider با تابع از localStorage خوانده می‌شود. اگر داده‌ای وجود نداشته باشد یا خواندن آن خطا بدهد، از داده‌های نمونه (data/transactions.js) استفاده می‌شود.
+هنگام تغییر: با هر تغییر در لیست تراکنش‌ها، یک useEffect مقدار جدید را به‌صورت رشته JSON در localStorage ذخیره می‌کند.
 مراحل توسعه پروژه (Roadmap)
 [x] هفته اول: نمایش تراکنش‌ها در قالب جدول
 [x] هفته دوم: مدیریت State و Event Handling
@@ -212,3 +231,5 @@ js
 [x] ساخت Layout ثابت با هدر محصول و Outlet
 [x] ایجاد صفحات داشبورد، لیست هزینه‌ها و ۴۰۴
 [x] انتقال جدول تراکنش‌ها و فرم افزودن تراکنش به صفحه لیست هزینه‌ها
+[x] هفته پنجم: مدیریت وضعیت سراسری با Context API و useReducer
+test

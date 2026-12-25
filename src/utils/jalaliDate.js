@@ -16,7 +16,6 @@ export function parseJalaliDate(value) {
   const month = Number(match[2]);
   const day = Number(match[3]);
 
-
   if (month < 1 || month > 12) {
     return {
       date: null,
@@ -30,7 +29,6 @@ export function parseJalaliDate(value) {
       error: 'سال باید بین ۱۳۰۰ تا ۱۵۰۰ باشد',
     };
   }
-
 
   let maxDay;
 
@@ -92,4 +90,9 @@ function isJalaliLeapYear(year) {
   const leap = (nLeap - leapJ) % 4;
 
   return leap === 0;
+}
+export function sortTransactionsByDate(transactions) {
+  return [...transactions].sort((a, b) => {
+    return b.date.localeCompare(a.date);
+  });
 }

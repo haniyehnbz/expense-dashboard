@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { Calendar, Cross } from '../Icons/Icons';
 import styles from './AddTransactionForm.module.css';
 import { parseAmount } from '../../utils/amount.js';
 import { parseJalaliDate } from '../../utils/jalaliDate.js';
+import { TransactionContext } from '../../context/TransactionContext.js';
 
-function AddTransactionForm({ onClose, onAddTransaction }) {
+function AddTransactionForm({ onClose }) {
+  const { dispatch } = useContext(TransactionContext);
   const [formData, setFormData] = useState({
     date: '',
     amount: '',
@@ -15,18 +17,37 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
   const [errors, setErrors] = useState({});
 
   function handleChange(event) {
-    const { name, value } = event.target;
+  const { name, value } = event.target;
 
+  if (name === 'date') {
+    const digits = value.replace(/[^0-9۰-۹]/g, '').slice(0, 8);
+
+    let formattedDate = digits.slice(0, 4);
+
+    if (digits.length > 4) {
+      formattedDate += '/' + digits.slice(4, 6);
+    }
+
+    if (digits.length > 6) {
+      formattedDate += '/' + digits.slice(6, 8);
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      date: formattedDate,
+    }));
+  } else {
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
-
-    setErrors((prev) => ({
-      ...prev,
-      [name]: undefined,
-    }));
   }
+
+  setErrors((prev) => ({
+    ...prev,
+    [name]: undefined,
+  }));
+}
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -60,11 +81,15 @@ function AddTransactionForm({ onClose, onAddTransaction }) {
 
     setErrors({});
 
-    onAddTransaction({
-      ...formData,
-      date,
-      amount,
-      description,
+    dispatch({
+      type: 'ADD_TRANSACTION',
+      payload: {
+        ...formData,
+        id: Date.now(),
+        date,
+        amount,
+        description,
+      },
     });
 
     onClose();
