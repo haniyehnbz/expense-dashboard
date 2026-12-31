@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { TransactionContext } from '../context/TransactionContext.js';
 import { Emptymonth } from '../components/Icons/Icons.jsx';
@@ -20,29 +20,38 @@ import {
 function Dashboard() {
   const { state: transactions } = useContext(TransactionContext);
 
-  const totalIncome = transactions
-    .filter((item) => item.type === 'income')
-    .reduce((sum, item) => sum + item.amount, 0);
+  const totalIncome = useMemo(() => {
+    return transactions
+      .filter((item) => item.type === 'income')
+      .reduce((sum, item) => sum + item.amount, 0);
+  }, [transactions]);
 
-  const totalExpense = transactions
-    .filter((item) => item.type === 'expense')
-    .reduce((sum, item) => sum + item.amount, 0);
+  const totalExpense = useMemo(() => {
+    return transactions
+      .filter((item) => item.type === 'expense')
+      .reduce((sum, item) => sum + item.amount, 0);
+  }, [transactions]);
 
   const balance = totalIncome - totalExpense;
 
-  const currentDate = getCurrentJalaliDate();
-  const currentMonth = currentDate.slice(0, 7);
-  const monthlyTransactions = transactions.filter((item) =>
-    item.date.startsWith(currentMonth)
-  );
+  const monthlyTransactions = useMemo(() => {
+    const currentDate = getCurrentJalaliDate();
+    const currentMonth = currentDate.slice(0, 7);
 
-  const monthlyIncome = monthlyTransactions
-    .filter((item) => item.type === 'income')
-    .reduce((sum, item) => sum + item.amount, 0);
+    return transactions.filter((item) => item.date.startsWith(currentMonth));
+  }, [transactions]);
 
-  const monthlyExpense = monthlyTransactions
-    .filter((item) => item.type === 'expense')
-    .reduce((sum, item) => sum + item.amount, 0);
+  const monthlyIncome = useMemo(() => {
+    return monthlyTransactions
+      .filter((item) => item.type === 'income')
+      .reduce((sum, item) => sum + item.amount, 0);
+  }, [monthlyTransactions]);
+
+  const monthlyExpense = useMemo(() => {
+    return monthlyTransactions
+      .filter((item) => item.type === 'expense')
+      .reduce((sum, item) => sum + item.amount, 0);
+  }, [monthlyTransactions]);
 
   const monthlyBalance = monthlyIncome - monthlyExpense;
   const monthlyChartData = [
