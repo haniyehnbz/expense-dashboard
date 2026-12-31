@@ -5,7 +5,17 @@ import { Emptymonth } from '../components/Icons/Icons.jsx';
 import { toPersianDigits } from '../utils/digits.js';
 import { getCurrentJalaliDate } from '../utils/jalaliDate.js';
 import styles from './Dashboard.module.css';
-import { PieChart, Pie, Tooltip, ResponsiveContainer } from 'recharts';
+import {
+  PieChart,
+  Pie,
+  Tooltip,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+} from 'recharts';
 
 function Dashboard() {
   const { state: transactions } = useContext(TransactionContext);
@@ -39,12 +49,20 @@ function Dashboard() {
     {
       name: 'درآمد',
       value: monthlyIncome,
-      fill: '#57A4F2',
+      fill: '#A0CCF8',
     },
     {
       name: 'هزینه',
       value: monthlyExpense,
       fill: '#0a233d',
+    },
+  ];
+
+  const monthlyBarData = [
+    {
+      name: 'ماه جاری',
+      درآمد: monthlyIncome,
+      هزینه: monthlyExpense,
     },
   ];
 
@@ -87,33 +105,55 @@ function Dashboard() {
           </div>
         </div>
         <div className={styles.chartContainer}>
-  <h2>نسبت درآمد و هزینه ماه جاری</h2>
+          <h2>نسبت درآمد و هزینه ماه جاری</h2>
 
-  {monthlyIncome === 0 && monthlyExpense === 0 ? (
-    <div className={styles.emptyState}>
-      <Link to="/expenses">
-  { <Emptymonth/>}
-</Link>
-      <p>هنوز تراکنشی در این ماه ثبت نشده است.</p>
-    </div>
-  ) : (
-    <ResponsiveContainer width="100%" height={300}>
-      <PieChart>
-        <Pie
-          data={monthlyChartData}
-          dataKey="value"
-          nameKey="name"
-          cx="50%"
-          cy="50%"
-          outerRadius={100}
-          labelLine={false}
-          label={({ percent }) => `${(percent * 100).toFixed(0)}٪`}
-        />
-        <Tooltip />
-      </PieChart>
-    </ResponsiveContainer>
-  )}
-</div>
+          {monthlyIncome === 0 && monthlyExpense === 0 ? (
+            <div className={styles.emptyState}>
+              <Link to="/expenses">{<Emptymonth />}</Link>
+              <p>هنوز تراکنشی در این ماه ثبت نشده است.</p>
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height={300}>
+              <PieChart>
+                <Pie
+                  data={monthlyChartData}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={100}
+                  labelLine={false}
+                  label={({ percent }) =>
+                    toPersianDigits(`${(percent * 100).toFixed(0)}٪`)
+                  }
+                />
+                <Tooltip formatter={(value) => toPersianDigits(value)} />
+              </PieChart>
+            </ResponsiveContainer>
+          )}
+
+          <div className={styles.chartContainer}>
+            <h2>مقایسه درآمد و هزینه ماه جاری</h2>
+
+            {monthlyIncome === 0 && monthlyExpense === 0 ? (
+              <div className={styles.emptyState}>
+                <Link to="/expenses">{<Emptymonth />}</Link>
+                <p>داده‌ای برای نمایش نمودار وجود ندارد.</p>
+              </div>
+            ) : (
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={monthlyBarData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="name" />
+                  <YAxis tickFormatter={(value) => toPersianDigits(value)} />
+                  <Tooltip formatter={(value) => toPersianDigits(value)} />
+                  <Bar dataKey="درآمد" fill="#A0CCF8" />
+                  <Bar dataKey="هزینه" fill="#0a233d" />
+                </BarChart>
+              </ResponsiveContainer>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
