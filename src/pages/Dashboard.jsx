@@ -1,8 +1,11 @@
 import { useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { TransactionContext } from '../context/TransactionContext.js';
+import { Emptymonth } from '../components/Icons/Icons.jsx';
 import { toPersianDigits } from '../utils/digits.js';
 import { getCurrentJalaliDate } from '../utils/jalaliDate.js';
 import styles from './Dashboard.module.css';
+import { PieChart, Pie, Tooltip, ResponsiveContainer } from 'recharts';
 
 function Dashboard() {
   const { state: transactions } = useContext(TransactionContext);
@@ -32,18 +35,85 @@ function Dashboard() {
     .reduce((sum, item) => sum + item.amount, 0);
 
   const monthlyBalance = monthlyIncome - monthlyExpense;
+  const monthlyChartData = [
+    {
+      name: 'درآمد',
+      value: monthlyIncome,
+      fill: '#57A4F2',
+    },
+    {
+      name: 'هزینه',
+      value: monthlyExpense,
+      fill: '#0a233d',
+    },
+  ];
 
   return (
     <div className={styles.container}>
       <div className={styles.card}>
         <h1>داشبورد</h1>
-        <p>مجموع درآمدها: {toPersianDigits(totalIncome)}</p>
-        <p>مجموع هزینه‌ها: {toPersianDigits(totalExpense)}</p>
-        <p>موجودی نهایی: {toPersianDigits(balance)}</p>
+        <div className={styles.statsContainer}>
+          <div className={styles.statCard}>
+            <h3>مجموع درآمدها</h3>
+            <p>{toPersianDigits(totalIncome)}</p>
+          </div>
+
+          <div className={styles.statCard}>
+            <h3>مجموع هزینه‌ها</h3>
+            <p>{toPersianDigits(totalExpense)}</p>
+          </div>
+
+          <div className={styles.statCard}>
+            <h3>موجودی نهایی</h3>
+            <p>{toPersianDigits(balance)}</p>
+          </div>
+        </div>
+
         <h2>آمار ماه جاری</h2>
-        <p>مجموع درآمد ماهانه: {toPersianDigits(monthlyIncome)}</p>
-        <p>مجموع هزینه ماهانه: {toPersianDigits(monthlyExpense)}</p>
-        <p>موجودی ماهانه: {toPersianDigits(monthlyBalance)}</p>
+        <div className={styles.statsContainer}>
+          <div className={styles.statCard}>
+            <h3>مجموع درآمد ماهانه</h3>
+            <p>{toPersianDigits(monthlyIncome)}</p>
+          </div>
+
+          <div className={styles.statCard}>
+            <h3>مجموع هزینه ماهانه</h3>
+            <p>{toPersianDigits(monthlyExpense)}</p>
+          </div>
+
+          <div className={styles.statCard}>
+            <h3>موجودی ماهانه</h3>
+            <p>{toPersianDigits(monthlyBalance)}</p>
+          </div>
+        </div>
+        <div className={styles.chartContainer}>
+  <h2>نسبت درآمد و هزینه ماه جاری</h2>
+
+  {monthlyIncome === 0 && monthlyExpense === 0 ? (
+    <div className={styles.emptyState}>
+      <Link to="/expenses">
+  { <Emptymonth/>}
+</Link>
+      <p>هنوز تراکنشی در این ماه ثبت نشده است.</p>
+    </div>
+  ) : (
+    <ResponsiveContainer width="100%" height={300}>
+      <PieChart>
+        <Pie
+          data={monthlyChartData}
+          dataKey="value"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          outerRadius={100}
+          labelLine={false}
+          label={({ percent }) => `${(percent * 100).toFixed(0)}٪`}
+        />
+        <Tooltip />
+      </PieChart>
+    </ResponsiveContainer>
+  )}
+</div>
       </div>
     </div>
   );
