@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import { TransactionContext } from '../context/TransactionContext.js';
+import { toPersianDigits } from '../utils/digits.js';
 import styles from './Dashboard.module.css';
 
 function Dashboard() {
@@ -19,9 +20,9 @@ function Dashboard() {
     <div className={styles.container}>
       <div className={styles.card}>
         <h1>داشبورد</h1>
-        <p>مجموع درآمدها: {totalIncome}</p>
-        <p>مجموع هزینه‌ها: {totalExpense}</p>
-        <p>موجودی نهایی: {balance}</p>
+        <p>مجموع درآمدها: {toPersianDigits(totalIncome)}</p>
+<p>مجموع هزینه‌ها: {toPersianDigits(totalExpense)}</p>
+<p>موجودی نهایی: {toPersianDigits(balance)}</p>
       </div>
     </div>
   );
