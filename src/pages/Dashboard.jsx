@@ -173,7 +173,9 @@ function Dashboard() {
 
             {monthlyIncome === 0 && monthlyExpense === 0 ? (
               <div className={styles.emptyState}>
-                <Link to="/expenses" aria-label="ثبت تراکنش">{<Emptymonth />}</Link>
+                <Link to="/expenses">
+                  {<Emptymonth />}
+                </Link>
                 <p>داده‌ای برای نمایش نمودار وجود ندارد.</p>
               </div>
             ) : (

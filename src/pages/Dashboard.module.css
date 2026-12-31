@@ -197,6 +197,73 @@
 
 @media (max-width: 768px) {
   .container {
-    margin: 15px 5%;
+    padding: 14px 4%;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .card > h2 {
+    margin: 22px 0 8px;
+  }
+
+  .statsContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .statCard {
+    min-width: 0;
+    padding: 18px 8px;
+  }
+
+  .statCard h3 {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .statCard p {
+    font-size: 16px;
+  }
+
+  .balanceCard {
+    grid-column: 1 / -1;
+    order: -1;
+    padding: 28px 16px;
+    border: 0;
+    background: linear-gradient(135deg, #5b7fe0, #9a84e0);
+    box-shadow: 0 10px 24px rgba(91, 127, 224, 0.3);
+  }
+
+  .balanceCard h3,
+  .balanceCard p {
+    color: #ffffff;
+  }
+
+  .balanceCard p {
+    font-size: 28px;
+  }
+
+  .chartsContainer {
+    gap: 12px;
+  }
+
+  .chartContainer {
+    padding: 16px 8px;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .chartsContainer {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .chartsContainer .chartContainer {
+    flex: none;
   }
 }
